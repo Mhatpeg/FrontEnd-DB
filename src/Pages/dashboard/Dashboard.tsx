@@ -56,16 +56,16 @@ function S1_RegistrarLibro() {
         <div className="card">
             <div className="form-grid">
                 <Field label="Nombre"          value={form.Nombre}          onChange={(v) => set('Nombre', v)} />
-                <Field label="Género"          value={form.Genero}          onChange={(v) => set('Genero', v)} />
-                <Field label="Autor"           value={form.Autor}           onChange={(v) => set('Autor', v)} />
+                <Field label="Categoría"          value={form.Genero}          onChange={(v) => set('Genero', v)} />
+                <Field label="Fabricante"           value={form.Autor}           onChange={(v) => set('Autor', v)} />
                 <Field label="Fecha recepción" value={form.fecha_recepcion} onChange={(v) => set('fecha_recepcion', v)} type="date" />
-                <Field label="Cantidad copias" value={form.cantidad_copias} onChange={(v) => set('cantidad_copias', v)} type="number" />
+                <Field label="Stock" value={form.cantidad_copias} onChange={(v) => set('cantidad_copias', v)} type="number" />
                 <Field label="Edad sugerida"   value={form.edad_sugerida}   onChange={(v) => set('edad_sugerida', v)} type="number" />
-                <Field label="Editorial"       value={form.editorial}       onChange={(v) => set('editorial', v)} />
+                <Field label="Proveedor"       value={form.editorial}       onChange={(v) => set('editorial', v)} />
                 <Field label="Precio"          value={form.precio}          onChange={(v) => set('precio', v)} type="number" />
             </div>
             <div className="form-actions">
-                <button className="btn-sm" onClick={submit}>Registrar libro</button>
+                <button className="btn-sm" onClick={submit}>Registrar producto</button>
             </div>
             <Result data={data} error={error} />
         </div>
@@ -92,7 +92,7 @@ function S2_RegistrarUsuario() {
                 <Field label="Dirección" value={form.direccion} onChange={(v) => set('direccion', v)} />
             </div>
             <div className="form-actions">
-                <button className="btn-sm" onClick={submit}>Registrar usuario</button>
+                <button className="btn-sm" onClick={submit}>Registrar cliente</button>
             </div>
             <Result data={data} error={error} />
         </div>
@@ -114,10 +114,10 @@ function S3_DeshabilitarCopia() {
     return (
         <div className="card">
             <div className="form-grid">
-                <Field label="ID Copia libro" value={form.id} onChange={(v) => set('id', v)} type="number" />
+                <Field label="ID de la unidad del producto" value={form.id} onChange={(v) => set('id', v)} type="number" />
             </div>
             <div className="form-actions">
-                <button className="btn-sm btn-danger" onClick={submit}>Deshabilitar copia</button>
+                <button className="btn-sm btn-danger" onClick={submit}>Deshabilitar unidad</button>
             </div>
             <Result data={data} error={error} />
         </div>
@@ -139,7 +139,7 @@ function S4_ActualizarPrecio() {
     return (
         <div className="card">
             <div className="form-grid">
-                <Field label="ID Libro"                      value={form.id}     onChange={(v) => set('id', v)} type="number" />
+                <Field label="Código de producto"                      value={form.id}     onChange={(v) => set('id', v)} type="number" />
                 <Field label="Nuevo precio (mayor al actual)" value={form.precio} onChange={(v) => set('precio', v)} type="number" />
             </div>
             <div className="form-actions">
@@ -165,10 +165,10 @@ function S5_DesactivarUsuario() {
     return (
         <div className="card">
             <div className="form-grid">
-                <Field label="ID Usuario" value={form.id} onChange={(v) => set('id', v)} type="number" />
+                <Field label="Código de cliente" value={form.id} onChange={(v) => set('id', v)} type="number" />
             </div>
             <div className="form-actions">
-                <button className="btn-sm btn-danger" onClick={submit}>Desactivar usuario</button>
+                <button className="btn-sm btn-danger" onClick={submit}>Desactivar cliente</button>
             </div>
             <Result data={data} error={error} />
         </div>
@@ -198,8 +198,8 @@ function S6_RegistrarTransaccion() {
         <div className="card">
             <div className="form-grid">
                 <Field label="ID Trabajador"                   value={form.Trabajadorlid} onChange={(v) => set('Trabajadorlid', v)} type="number" />
-                <Field label="ID Usuario"                      value={form.Usuarioid}     onChange={(v) => set('Usuarioid', v)} type="number" />
-                <Field label="IDs Copias (separados por coma)" value={form.Copia_libroid} onChange={(v) => set('Copia_libroid', v)} />
+                <Field label="Código de cliente"                      value={form.Usuarioid}     onChange={(v) => set('Usuarioid', v)} type="number" />
+                <Field label="IDs de unidades (separados por coma)" value={form.Copia_libroid} onChange={(v) => set('Copia_libroid', v)} />
                 <div className="field">
                     <label>Tipo</label>
                     <select value={form.tipo} onChange={(e) => set('tipo', e.target.value)}
@@ -232,7 +232,7 @@ function S13_AumentarCopia() {
     return (
         <div className="card">
             <div className="form-grid">
-                <Field label="ID Libro" value={form.id} onChange={(v) => set('id', v)} type="number" />
+                <Field label="Código de producto" value={form.id} onChange={(v) => set('id', v)} type="number" />
             </div>
             <div className="form-actions">
                 <button className="btn-sm" onClick={submit}>Incrementar stock</button>
@@ -265,22 +265,22 @@ function SimpleQuery({ label, fetchFn }: { label: string; fetchFn: () => Promise
 
 // ── Sidebar nav ───────────────────────────────────────────────────────────────
 const NAV = [
-    { id: 's1',  label: '1. Registrar libro' },
-    { id: 's2',  label: '2. Registrar usuario' },
-    { id: 's3',  label: '3. Deshabilitar copia' },
+    { id: 's1',  label: '1. Registrar producto' },
+    { id: 's2',  label: '2. Registrar cliente' },
+    { id: 's3',  label: '3. Deshabilitar unidad' },
     { id: 's4',  label: '4. Actualizar precio' },
-    { id: 's5',  label: '5. Desactivar usuario' },
-    { id: 's6',  label: '6. Nuevo préstamo/venta' },
-    { id: 's7',  label: '7. Listar usuarios y biblio.' },
-    { id: 's8',  label: '8. Con préstamo/venta' },
+    { id: 's5',  label: '5. Desactivar cliente' },
+    { id: 's6',  label: '6. Nueva transacción' },
+    { id: 's7',  label: '7. Listar clientes' },
+    { id: 's8',  label: '8. Clientes con transacciones' },
     { id: 's9',  label: '9. Todos los clientes' },
-    { id: 's10', label: '10. Libros disponibles' },
+    { id: 's10', label: '10. Productos disponibles' },
     { id: 's11', label: '11. Recientes (semana)' },
     { id: 's12', label: '12. Incrementar stock' },
     { id: 's13', label: '13. Vendidos año actual' },
-    { id: 's14', label: '14. Top 10 Ficción S1' },
-    { id: 's15', label: '15. Menos prestados S2' },
-    { id: 's16', label: '16. Bibliotecarias' },
+    { id: 's14', label: '14. Ranking de ejemplo (S1)' },
+    { id: 's15', label: '15. Ranking de ejemplo (S2)' },
+    { id: 's16', label: '16. Personal de atención' },
 ];
 
 // ── Dashboard ─────────────────────────────────────────────────────────────────
@@ -296,28 +296,28 @@ export default function Dashboard() {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
     const sections: { id: string; num: string; title: string; node: React.ReactNode }[] = [
-        { id: 's1',  num: '01', title: 'Registrar nuevo libro',                          node: <S1_RegistrarLibro /> },
-        { id: 's2',  num: '02', title: 'Registrar nuevo usuario',                        node: <S2_RegistrarUsuario /> },
-        { id: 's3',  num: '03', title: 'Deshabilitar copia de libro',                    node: <S3_DeshabilitarCopia /> },
-        { id: 's4',  num: '04', title: 'Actualizar precio de libro',                     node: <S4_ActualizarPrecio /> },
-        { id: 's5',  num: '05', title: 'Desactivar usuario',                             node: <S5_DesactivarUsuario /> },
-        { id: 's6',  num: '06', title: 'Registrar préstamo / venta',                     node: <S6_RegistrarTransaccion /> },
-        { id: 's7',  num: '07', title: 'Listar usuarios y bibliotecarias',               node: <SimpleQuery label="Obtener lista"     fetchFn={UsuarioServices.obtener} /> },
-        { id: 's8',  num: '08', title: 'Usuarios con al menos un préstamo/venta',        node: <SimpleQuery label="Obtener lista"     fetchFn={UsuarioServices.conPrestamos} /> },
+        { id: 's1',  num: '01', title: 'Registrar nuevo producto',                          node: <S1_RegistrarLibro /> },
+        { id: 's2',  num: '02', title: 'Registrar nuevo cliente',                        node: <S2_RegistrarUsuario /> },
+        { id: 's3',  num: '03', title: 'Deshabilitar unidad de producto',                    node: <S3_DeshabilitarCopia /> },
+        { id: 's4',  num: '04', title: 'Actualizar precio de producto',                     node: <S4_ActualizarPrecio /> },
+        { id: 's5',  num: '05', title: 'Desactivar cliente',                             node: <S5_DesactivarUsuario /> },
+        { id: 's6',  num: '06', title: 'Registrar transacción',                     node: <S6_RegistrarTransaccion /> },
+        { id: 's7',  num: '07', title: 'Listar clientes',               node: <SimpleQuery label="Obtener lista"     fetchFn={UsuarioServices.obtener} /> },
+        { id: 's8',  num: '08', title: 'Clientes con al menos una transacción',        node: <SimpleQuery label="Obtener lista"     fetchFn={UsuarioServices.conPrestamos} /> },
         { id: 's9',  num: '09', title: 'Todos los clientes',                             node: <SimpleQuery label="Obtener clientes"  fetchFn={UsuarioServices.obtener} /> },
-        { id: 's10', num: '10', title: 'Libros disponibles',                             node: <SimpleQuery label="Obtener libros"    fetchFn={LibroServices.obtener} /> },
-        { id: 's11', num: '11', title: 'Libros con préstamo/venta esta semana',          node: <SimpleQuery label="Obtener recientes" fetchFn={LibroServices.recientes} /> },
-        { id: 's12', num: '12', title: 'Incrementar stock de libro',                     node: <S13_AumentarCopia /> },
-        { id: 's13', num: '13', title: 'Libros vendidos en el año actual',               node: <SimpleQuery label="Consultar"         fetchFn={TransaccionServices.ventasAnio} /> },
-        { id: 's14', num: '14', title: 'Top 10 Ficción — 1er semestre 2026',             node: <SimpleQuery label="Consultar ranking" fetchFn={TransaccionServices.topFiccion} /> },
-        { id: 's15', num: '15', title: '10 menos prestados Comedia — 2do semestre 2025', node: <SimpleQuery label="Consultar ranking" fetchFn={TransaccionServices.comedia} /> },
-        { id: 's16', num: '16', title: 'Bibliotecarias',                                 node: <SimpleQuery label="Obtener lista"     fetchFn={TrabajadorServices.bibliotecarias} /> },
+        { id: 's10', num: '10', title: 'Productos disponibles',                             node: <SimpleQuery label="Obtener productos"    fetchFn={LibroServices.obtener} /> },
+        { id: 's11', num: '11', title: 'Productos con transacciones esta semana',          node: <SimpleQuery label="Obtener recientes" fetchFn={LibroServices.recientes} /> },
+        { id: 's12', num: '12', title: 'Incrementar stock de producto',                     node: <S13_AumentarCopia /> },
+        { id: 's13', num: '13', title: 'Productos vendidos en el año actual',               node: <SimpleQuery label="Consultar"         fetchFn={TransaccionServices.ventasAnio} /> },
+        { id: 's14', num: '14', title: 'Ranking de ejemplo — 1er semestre 2026',             node: <SimpleQuery label="Consultar ranking" fetchFn={TransaccionServices.topFiccion} /> },
+        { id: 's15', num: '15', title: 'Ranking de ejemplo — 2do semestre 2025', node: <SimpleQuery label="Consultar ranking" fetchFn={TransaccionServices.comedia} /> },
+        { id: 's16', num: '16', title: 'Personal de atención',                                 node: <SimpleQuery label="Obtener lista"     fetchFn={TrabajadorServices.bibliotecarias} /> },
     ];
 
     return (
         <div className="layout">
             <aside className="sidebar">
-                <div className="sidebar-logo">biblioteca/</div>
+                <div className="sidebar-logo">Tienda Ozzo</div>
                 <div className="sidebar-section">Consultas</div>
                 {NAV.map((n) => (
                     <a key={n.id} href="#" onClick={(e) => { e.preventDefault(); scrollTo(n.id); }}>
@@ -333,7 +333,7 @@ export default function Dashboard() {
 
             <main className="main">
                 <div className="page-title">Panel de gestión</div>
-                <div className="page-sub">Biblioteca</div>
+                <div className="page-sub">Supermercado Ozzo</div>
 
                 {sections.map((s, i) => (
                     <div key={s.id}>

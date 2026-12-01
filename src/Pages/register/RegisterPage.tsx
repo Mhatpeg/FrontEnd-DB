@@ -43,7 +43,7 @@ export default function Register() {
     return (
         <div className="auth-wrap">
         <div className="auth-box" style={{ width: 420 }}>
-            <h1>registro/</h1>
+            <h1>Registro en Tienda Ozzo</h1>
             <p>Crear cuenta de trabajador</p>
 
             {(["nombre", "correo", "contrasenia", "rut", "sueldo","bono"] as const).map((k) => (
@@ -61,7 +61,7 @@ export default function Register() {
             <select value={form.Rolid} onChange={(e) => set("Rolid", e.target.value)}
             style={{ width: "100%", padding: "8px 10px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius)", color: "var(--text)", fontSize: 14 }}>
             {/* TODO: cargar roles dinámicamente desde tu backend */}
-            <option value="1">Bibliotecaria</option>
+            <option value="1">Atención de tienda</option>
             <option value="2">Administrador</option>
             <option value="3">Auxiliar</option>
             </select>

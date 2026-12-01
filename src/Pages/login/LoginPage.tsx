@@ -25,7 +25,7 @@ export default function Login() {
   return (
     <div className="auth-wrap">
       <div className="auth-box">
-        <h1>biblioteca/</h1>
+        <h1>Tienda Ozzo</h1>
         <p>Ingresa con tu cuenta de trabajador</p>
 
         <label>Correo</label>
@@ -33,7 +33,7 @@ export default function Login() {
           type="email"
           value={correo}
           onChange={(e) => setCorreo(e.target.value)}
-          placeholder="correo@biblioteca.cl"
+          placeholder="nombre@ejemplo.cl"
         />
 
         <label>Contraseña</label>
