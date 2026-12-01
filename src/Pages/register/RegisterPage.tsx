@@ -1,81 +1,55 @@
-import { useState } from "react";
-import{ useNavigate } from "react-router-dom";
-import {LoginSerivces} from "../../Services/Auth.services";
-
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { AuthService, mensajeAuth } from '../../Services/Auth.services';
 
 export default function Register() {
-    const navigate = useNavigate();
-    const [form, setForm] = useState({
-        nombre: "",
-        correo: "",
-        contrasenia: "",
-        rut: "",
-        sueldo: "",
-        bono: "",
-        Rolid: "1",
-    });
-    const [result, setResult] = useState("");
-    const [isError, setIsError] = useState(false);
+  const [resultado, setResultado] = useState('');
+  const [error, setError] = useState('');
+  const [enviando, setEnviando] = useState(false);
 
-    const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  async function registrar(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (enviando) return;
+    const form = event.currentTarget;
+    const datos = new FormData(form);
+    const campo = (nombre: string) => String(datos.get(nombre) ?? '');
+    setResultado('');
+    setError('');
+    setEnviando(true);
+    try {
+      await AuthService.register({
+        nombre: campo('nombre').trim(), correo: campo('correo').trim(), contrasenia: campo('contrasenia'),
+        rut: campo('rut').trim(), sueldo: Number(campo('sueldo')), bono: Number(campo('bono'))
+      });
+      form.reset();
+      setResultado('Trabajador registrado exitosamente.');
+    } catch (error) {
+      setError(mensajeAuth(error));
+    } finally {
+      setEnviando(false);
+    }
+  }
 
-    const handleRegister = async () => {
-        setResult("");
-        try {
-            const response = await LoginSerivces.register({
-                ...form,
-                sueldo: Number(form.sueldo),
-                bono: Number(form.bono),
-            });
-            if (response.status != 201 && response.data) {
-                setIsError(false);
-                setResult("Trabajador registrado exitosamente.");
-            } else {
-                setIsError(true);
-                setResult(response.message);
-            }
-        } catch {
-        setIsError(true);
-        setResult("Error al conectar con el servidor");
-        }
-    };
-
-    return (
-        <div className="auth-wrap">
-        <div className="auth-box" style={{ width: 420 }}>
-            <h1>Registro en Tienda Ozzo</h1>
-            <p>Crear cuenta de trabajador</p>
-
-            {(["nombre", "correo", "contrasenia", "rut", "sueldo","bono"] as const).map((k) => (
-            <div key={k}>
-                <label>{k.charAt(0).toUpperCase() + k.slice(1)}</label>
-                <input
-                type={k === "contrasenia" ? "password" : k === "sueldo" || k === "bono" ? "number" : "text"}
-                value={form[k]}
-                onChange={(e) => set(k, e.target.value)}
-                />
-            </div>
-            ))}
-
-            <label>Rol</label>
-            <select value={form.Rolid} onChange={(e) => set("Rolid", e.target.value)}
-            style={{ width: "100%", padding: "8px 10px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius)", color: "var(--text)", fontSize: 14 }}>
-            {/* TODO: cargar roles dinámicamente desde tu backend */}
-            <option value="1">Atención de tienda</option>
-            <option value="2">Administrador</option>
-            <option value="3">Auxiliar</option>
-            </select>
-
-            {result && <div className={`result ${isError ? "error" : ""}`}>{result}</div>}
-
-            <button className="btn-primary" onClick={handleRegister}>
-            Registrar →
-            </button>
-
-            <div className="auth-link">
-            ¿Ya tienes cuenta? <span onClick={() => navigate("/")}>Inicia sesión</span>
-            </div>
-        </div>
-        </div>
-    );
+  return <div className="auth-wrap">
+    <form className="auth-box" onSubmit={registrar}>
+      <h1>Registro en Tienda Ozzo</h1>
+      <p>Crear cuenta de trabajador</p>
+      <label htmlFor="nombre">Nombre</label>
+      <input id="nombre" name="nombre" maxLength={100} required />
+      <label htmlFor="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autoComplete="username" maxLength={254} required />
+      <label htmlFor="contrasenia">Contraseña</label>
+      <input id="contrasenia" name="contrasenia" type="password" autoComplete="new-password" required />
+      <label htmlFor="rut">RUT</label>
+      <input id="rut" name="rut" maxLength={20} required />
+      <label htmlFor="sueldo">Sueldo</label>
+      <input id="sueldo" name="sueldo" type="number" min="0" step="0.01" required />
+      <label htmlFor="bono">Bono</label>
+      <input id="bono" name="bono" type="number" min="0" step="0.01" defaultValue="0" required />
+      {error && <div role="alert" className="result error">{error}</div>}
+      {resultado && <div role="status" className="result">{resultado}</div>}
+      <button className="btn-primary" disabled={enviando}>Registrar</button>
+      <div className="auth-link">¿Ya tienes cuenta? <Link to="/">Inicia sesión</Link></div>
+    </form>
+  </div>;
 }

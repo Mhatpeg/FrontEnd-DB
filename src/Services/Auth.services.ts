@@ -1,63 +1,21 @@
-import { API_CONFIG } from "../Config/API_CONFIG";
-import type { loginResponse, loginRequest, registerResponse, registerRequest  } from "../Interfaces/Auth/Auth.Interfaces";
-import api from "./Api";
-import Cookies from "js-cookie";
-import axios from "axios";
+import axios from 'axios';
+import Cookies from 'js-cookie';
+import { API_CONFIG } from '../Config/API_CONFIG';
+import type { ApiResponse, LoginRequest, RegisterRequest } from '../Interfaces/Auth/Auth.Interfaces';
+import api from './Api';
 
-export const LoginSerivces={
-    //Servicio de login
-    // Datos a enviar ↓
-    login: async (log: loginRequest): Promise<loginResponse> => {
-        try{
-            console.log("URL ",API_CONFIG.BASE_URL+" url:" + API_CONFIG.ENDPOINTS.AUTH.LOGIN);
-            // ↓ espera una resuesta a la solicitud de los datos.
-            const response = await api.post<loginResponse>(
-                API_CONFIG.ENDPOINTS.AUTH.LOGIN,
-                log
-            );
-            //Si existe un token de llegada se guarda en el encabezado con reglas basicas.
-            if(response.data.data?.token){
-                Cookies.set('token', response.data.data.token, { expires: 7 });
-                return response.data;
-            }else{
-                return  {
-                status: 200,
-                message: "Token no recibido",
-                data: null
-            }
-        }
-            
-             
-            //Errores de axios para las intercepciones
-        }catch(error: unknown){
-            if(axios.isAxiosError(error) && error.response?.data){
-                return error.response.data as loginResponse;
-            }
-            return{
-                status: 500,
-                message: "Error de conexión",
-                data: null
-            };
-        }
-        
-    },
-    register: async(reg: registerRequest): Promise<registerResponse> =>{
-        try{
-            const response = await api.post<registerResponse>(
-                API_CONFIG.ENDPOINTS.AUTH.REGISTER,
-                reg
-            );
-            return response.data;
-        }catch(error: unknown){
-            if(axios.isAxiosError(error) && error.response?.data){
-                return error.response.data as registerResponse;
-            }
-            return{
-                status: 500,
-                message: "Error de conexión",
-                data: null
-            };
-        }
-    }
+export const AuthService = {
+  async login(datos: LoginRequest) {
+    const { data } = await api.post<ApiResponse<{ token: string }>>(API_CONFIG.ENDPOINTS.AUTH.LOGIN, datos);
+    if (!data.data?.token) throw new Error('El servidor no devolvió la sesión.');
+    Cookies.set('token', data.data.token, { sameSite: 'strict', secure: window.location.protocol === 'https:' });
+  },
+  async register(datos: RegisterRequest) {
+    await api.post(API_CONFIG.ENDPOINTS.AUTH.REGISTER, datos);
+  }
+};
 
+export function mensajeAuth(error: unknown) {
+  if (axios.isAxiosError(error)) return error.response?.data?.message ?? 'Error al conectar con el servidor.';
+  return error instanceof Error ? error.message : 'No se pudo completar la solicitud.';
 }

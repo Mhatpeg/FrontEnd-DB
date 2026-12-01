@@ -1,12 +1,13 @@
 import { Navigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
 import Cookies from 'js-cookie';
-import type {  RoleProtectedRouteProps } from '../Interfaces/Auth/Auth.Interfaces';
 
-export default function RoleProtectedRoute({ children }: RoleProtectedRouteProps) {
-    const token = Cookies.get('token');
-
-    if (!token || token === 'undefined') {
-        return <Navigate to="/" />;
-    }
-    return <>{children}</>;
+export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  try {
+    const { exp } = jwtDecode(Cookies.get('token') ?? '');
+    if (exp && exp * 1000 > Date.now()) return <>{children}</>;
+  } catch {
+    // La cookie puede estar ausente o contener una sesión anterior.
+  }
+  return <Navigate to="/" replace />;
 }
